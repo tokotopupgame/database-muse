@@ -41,5 +41,6 @@ data terpublish — editan orang lain hanya jadi draft di browser mereka sendiri
 
 ## Deploy
 
-GitHub Pages via GitHub Actions (`.github/workflows/pages.yml`), deploy otomatis
-setiap push ke `main`.
+GitHub Pages dari branch `main` (Settings → Pages → Deploy from a branch →
+`main` / root). Setiap push atau publish dari panel admin otomatis memperbarui
+situs live.

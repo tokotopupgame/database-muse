@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Website Topup Game Indonesia</title>
+<meta name="description" content="Direktori website top up game Indonesia urut A-Z: filter per game, status Verified, kanal Resmi Publisher dan Partner Resmi.">
+<meta name="theme-color" content="#191c3f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffb020'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='32' font-weight='900' text-anchor='middle' fill='%23191c3f'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Database Website Topup Game">
+    <span class="coin" aria-hidden="true">T</span>
+    <span>TokoTopup<em>database</em></span>
+  </a>
+  <nav class="topnav" aria-label="Navigasi">
+    <a href="#daftar">Daftar website</a>
+    <a href="#tentang-status">Arti status</a>
+    <button id="openAdmin" class="btn btn-ghost" type="button">Admin</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Cari website top&nbsp;up game, urut A–Z.</h1>
+      <p>Semua website dalam satu database tersentralisasi. Filter per game, lihat mana yang
+         <strong>Verified</strong>, mana kanal <strong>Resmi Publisher</strong> dan <strong>Partner Resmi</strong> tiap game.</p>
+      <dl class="stats" id="stats" aria-label="Ringkasan database"></dl>
+    </div>
+    <div class="hero-panel">
+      <label class="search-label" for="search">Cari nama website, domain, game, atau pembayaran</label>
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Mis. Codashop, QRIS, Mobile Legends…" autocomplete="off">
+      </div>
+      <div class="segmented" role="group" aria-label="Filter status" id="statusFilter">
+        <button type="button" data-status="semua" class="active">Semua</button>
+        <button type="button" data-status="verified">Verified</button>
+        <button type="button" data-status="resmi-partner">Resmi &amp; Partner</button>
+        <button type="button" data-status="terdaftar">Terdaftar</button>
+      </div>
+      <p class="draft-note" id="draftNote" hidden>Ada draft lokal yang belum dipublish. Buka Admin untuk publish atau reset.</p>
+    </div>
+  </section>
+
+  <section class="games-bar" aria-label="Filter game">
+    <div class="games-scroll" id="gameChips"></div>
+  </section>
+
+  <section id="daftar" class="directory">
+    <div class="directory-head">
+      <h2 id="resultTitle">Semua website</h2>
+      <p id="resultCount" aria-live="polite">Memuat data…</p>
+    </div>
+    <div id="list"></div>
+    <div id="empty" class="empty" hidden>
+      <h3>Tidak ada yang cocok</h3>
+      <p>Coba longgarkan kata kunci atau reset filter game dan status.</p>
+      <button class="btn" id="resetFilters" type="button">Reset filter</button>
+    </div>
+  </section>
+
+  <section id="tentang-status" class="status-guide">
+    <h2>Arti status</h2>
+    <div class="guide-grid">
+      <article><span class="badge badge-resmi">Resmi Publisher</span>
+        <p>Kanal milik publisher game itu sendiri, mis. Kiosgamer untuk Free Fire dan Midasbuy untuk PUBG Mobile.</p></article>
+      <article><span class="badge badge-partner">Partner Resmi</span>
+        <p>Distributor resmi yang dinyatakan bermitra dengan publisher, mis. Codashop dan UniPin untuk Mobile Legends.</p></article>
+      <article><span class="badge badge-verified">Verified</span>
+        <p>Sudah dicek detail: situs hidup di domain tercatat, game terkonfirmasi, pembayaran tertulis di situsnya. Bukan jaminan aman.</p></article>
+      <article><span class="badge badge-terdaftar">Terdaftar</span>
+        <p>Belum lolos verifikasi detail. Bukan berarti pasti tidak aman, tapi datanya belum terverifikasi.</p></article>
+    </div>
+    <p class="safety">Topup yang aman cukup pakai User ID. Hindari produk yang meminta password atau OTP,
+       dan selalu cek domain sebelum transaksi — catatan risiko tiap website ditampilkan di daftar.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Database Website Topup Game Indonesia · data di <a href="data/database.json">data/database.json</a> ·
+     urutan default A–Z berdasarkan nama website.</p>
+</footer>
+
+<div id="adminOverlay" class="admin-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="admin-shell">
+    <header class="admin-head">
+      <div>
+        <h2 id="adminTitle">Admin database</h2>
+        <p id="adminSaveState">Edit data di sini, tampilan website langsung ikut berubah. Publish untuk menyimpan ke GitHub.</p>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-ghost" id="exportJson" type="button">Export JSON</button>
+        <label class="btn btn-ghost file-btn">Import JSON<input id="importJson" type="file" accept="application/json" hidden></label>
+        <button class="btn btn-ghost" id="resetDraft" type="button">Reset draft</button>
+        <button class="btn btn-primary" id="publishBtn" type="button">Publish ke GitHub</button>
+        <button class="btn" id="closeAdmin" type="button">Tutup</button>
+      </div>
+    </header>
+
+    <details class="github-settings">
+      <summary>Pengaturan publish GitHub</summary>
+      <div class="settings-grid">
+        <label>Owner<input id="ghOwner" value="tokotopupgame" autocomplete="off"></label>
+        <label>Repository<input id="ghRepo" value="database-muse" autocomplete="off"></label>
+        <label>Branch<input id="ghBranch" value="main" autocomplete="off"></label>
+        <label>Path data<input id="ghPath" value="data/database.json" autocomplete="off"></label>
+        <label class="wide">Token GitHub (fine-grained, izin Contents: Read and write untuk repo ini saja)
+          <input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off">
+        </label>
+        <label class="check"><input id="ghRemember" type="checkbox"> Ingat token di browser ini</label>
+        <p class="hint">Token hanya dikirim ke api.github.com dari browser kamu dan tidak pernah masuk ke repo.
+          Buat token di GitHub → Settings → Developer settings → Fine-grained tokens, batasi ke repository ini saja.</p>
+      </div>
+    </details>
+
+    <div class="admin-body">
+      <aside class="admin-list-pane">
+        <div class="admin-list-tools">
+          <input id="adminSearch" type="search" placeholder="Cari website…" aria-label="Cari website di admin">
+          <button class="btn btn-primary" id="addWebsite" type="button">+ Website</button>
+        </div>
+        <p class="hint" id="adminCount"></p>
+        <div id="adminList" class="admin-list"></div>
+        <details class="games-admin">
+          <summary>Kelola kategori game</summary>
+          <div id="adminGames"></div>
+          <form id="addGameForm" class="add-game">
+            <input name="nama" placeholder="Nama game" required>
+            <input name="publisher" placeholder="Publisher">
+            <button class="btn" type="submit">Tambah game</button>
+          </form>
+        </details>
+      </aside>
+      <section class="admin-form-pane">
+        <form id="websiteForm"></form>
+      </section>
+    </div>
+    <p id="adminMessage" class="admin-message" aria-live="polite"></p>
+  </div>
+</div>
+</body>
+</html>
